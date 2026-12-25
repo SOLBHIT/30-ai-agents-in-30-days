@@ -1,0 +1,23 @@
+# Secrets & API Keys (NEVER commit .env!)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Generated Agent Outputs
+notes.md
+lecture_summary.md
+review.md
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

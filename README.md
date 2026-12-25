@@ -1,0 +1,51 @@
+# 🚀 30 AI Agents in 30 Days — ₹0 Budget Series
+
+Building **30 practical Python AI Agents** in 30 days on a normal laptop with a **₹0 budget** using Python and the free Gemini API.
+
+Every time a new YouTube Short goes live, that day's clean, commented code is pushed here!
+
+---
+
+## ⚡ 2-Minute Setup (Same for Every Agent)
+
+1. **Clone this repository**
+   ```bash
+   git clone https://github.com/<your-username>/30-ai-agents-in-30-days.git
+   cd 30-ai-agents-in-30-days
+   ```
+
+2. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **Add your free Gemini API key (Golden Rule!)**
+   - Get a free key from [Google AI Studio](https://aistudio.google.com/).
+   - Copy `.env.example` to `.env`:
+     ```bash
+     cp .env.example .env
+     ```
+   - Paste your key inside `.env`:
+     ```env
+     GEMINI_API_KEY="your_actual_api_key"
+     ```
+   > **Security Rule:** NEVER paste your API key directly inside `.py` files or push `.env` to GitHub. `.gitignore` already ignores `.env` for you.
+
+---
+
+## 📅 Progress Tracker
+
+| Day | Topic | Status | Folder |
+| :--- | :--- | :--- | :--- |
+| **Day 1** | AI PDF-to-Notes & Exam Questions Agent | ✅ Live | [`day-01-pdf-notes-agent/`](./day-01-pdf-notes-agent) |
+| Day 2 | YouTube Lecture Summarizer Agent | ⏳ Uploading tomorrow | — |
+| Day 3 | Rattle by Anthropic (Intro & Why) | ⏳ Upcoming | — |
+| Day 4 | How Rattle Works (`requires` / `ensures`) | ⏳ Upcoming | — |
+| Day 5 | Rattle: Hype vs. Reality (Student Verdict) | ⏳ Upcoming | — |
+| Day 6 | Free AI Code & Assignment Proofreader Agent | ⏳ Upcoming | — |
+| Day 7 | Week 1 Mega Recap | ⏳ Upcoming | — |
+
+---
+
+## 🤝 Contributing / Questions
+Drop a comment on the corresponding YouTube Short or open an issue if you hit any setup error!
