@@ -1,0 +1,11 @@
+// Illustrative example of Rattle's requires/ensures contract style (Day 4/30)
+// Normal C++/Rust checks bounds at runtime; AnTT proves index < self.len() at compile time.
+
+#[total]
+pub fn at(&self, index: usize) -> &T
+    requires index < self.len()
+    ensures  result == &self[index]
+{
+    // Verified: out-of-bounds access is mathematically impossible here.
+    // Result: 0 runtime bounds check -> verified to x86 machine bytes.
+}

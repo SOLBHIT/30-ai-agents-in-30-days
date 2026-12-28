@@ -10,7 +10,7 @@ Every time a new YouTube Short goes live, that day's clean, commented code is pu
 
 1. **Clone this repository**
    ```bash
-   git clone https://github.com/<your-username>/30-ai-agents-in-30-days.git
+   git clone https://github.com/SOLBHIT/30-ai-agents-in-30-days.git
    cd 30-ai-agents-in-30-days
    ```
 
@@ -38,9 +38,9 @@ Every time a new YouTube Short goes live, that day's clean, commented code is pu
 | Day | Topic | Status | Folder |
 | :--- | :--- | :--- | :--- |
 | **Day 1** | AI PDF-to-Notes & Exam Questions Agent | ✅ Live | [`day-01-pdf-notes-agent/`](./day-01-pdf-notes-agent) |
-| Day 2 | YouTube Lecture Summarizer Agent | ⏳ Uploading tomorrow | — |
-| Day 3 | Rattle by Anthropic (Intro & Why) | ⏳ Upcoming | — |
-| Day 4 | How Rattle Works (`requires` / `ensures`) | ⏳ Upcoming | — |
+| **Day 2** | YouTube Lecture Summarizer Agent | ✅ Live | [`day-02-youtube-summarizer/`](./day-02-youtube-summarizer) |
+| **Day 3** | Rattle by Anthropic (Intro & Why) | ✅ Live | [`day-03-rattle-intro/`](./day-03-rattle-intro) |
+| **Day 4** | How Rattle Works (`requires` / `ensures`) | ✅ Live | [`day-04-rattle-how-it-works/`](./day-04-rattle-how-it-works) |
 | Day 5 | Rattle: Hype vs. Reality (Student Verdict) | ⏳ Upcoming | — |
 | Day 6 | Free AI Code & Assignment Proofreader Agent | ⏳ Upcoming | — |
 | Day 7 | Week 1 Mega Recap | ⏳ Upcoming | — |
