@@ -42,8 +42,9 @@ Every time a new YouTube Short goes live, that day's clean, commented code is pu
 | **Day 3** | Rattle by Anthropic (Intro & Why) | ✅ Live | [`day-03-rattle-intro/`](./day-03-rattle-intro) |
 | **Day 4** | How Rattle Works (`requires` / `ensures`) | ✅ Live | [`day-04-rattle-how-it-works/`](./day-04-rattle-how-it-works) |
 | **Day 5** | Rattle: Hype vs. Reality (Student Verdict) | ✅ Live | [`day-05-rattle-hype-vs-reality/`](./day-05-rattle-hype-vs-reality) |
-| Day 6 | Free AI Code & Assignment Proofreader Agent | ⏳ Upcoming | — |
-| Day 7 | Week 1 Mega Recap | ⏳ Upcoming | — |
+| **Day 6** | Free AI Code & Assignment Proofreader Agent | ✅ Live | [`day-06-code-reviewer-agent/`](./day-06-code-reviewer-agent) |
+| **Day 7** | Week 1 Mega Recap (3 Agents + Rattle) | ✅ Live | [`day-07-week1-recap/`](./day-07-week1-recap) |
+| Day 8 | Auto Downloads & Folder Organizer Agent (Week 2) | ⏳ Next | — |
 
 ---
 
