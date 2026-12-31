@@ -1,6 +1,6 @@
 # Day 2 — YouTube Lecture Summarizer Agent
 
-Turn a 2-hour coding or college lecture into clean Markdown revision notes with key timestamps in seconds — **without downloading the video**.
+Turn a 2-hour coding or college lecture into clean Markdown revision notes with key `HH:MM:SS` timestamps in seconds — **without downloading the video**.
 
 ## Run It
 
@@ -8,7 +8,7 @@ Turn a 2-hour coding or college lecture into clean Markdown revision notes with 
    ```bash
    pip install -r requirements.txt
    ```
-2. Run:
+2. Run (supports standard `watch?v=`, `youtu.be/`, `/shorts/`, `/live/`, and `/embed/` URLs):
    ```bash
    python day-02-youtube-summarizer/yt_summarizer.py "https://www.youtube.com/watch?v=VIDEO_ID"
    ```
@@ -16,5 +16,5 @@ Turn a 2-hour coding or college lecture into clean Markdown revision notes with 
 
 ## Common Bug & Fix
 
-- **Problem:** Script throws a transcript error on Hindi lectures.
-- **Fix:** `yt_summarizer.py` passes `languages=["en", "hi"]` to `YouTubeTranscriptApi.get_transcript(...)` automatically.
+- **Problem:** Script crashes on `youtube-transcript-api` v1.x or throws errors on Hindi lectures.
+- **Fix:** `yt_summarizer.py` uses the v1.x `YouTubeTranscriptApi().fetch(video_id, languages=["en", "hi"])` API with `.start` / `.text` snippet attributes, clean `try/except` error handling, and `HH:MM:SS` timestamp formatting.

@@ -3,9 +3,9 @@ Day 6/30 — Free AI Code & Assignment Proofreader Agent
 Series: 30 AI Agents in 30 Days (Rs. 0 budget, normal laptop)
 
 Usage:
-    python code_reviewer.py path/to/solution.cpp
-    python code_reviewer.py path/to/script.py
-    python code_reviewer.py path/to/assignment.txt --mode grammar
+    python day-06-code-reviewer-agent/code_reviewer.py path/to/solution.cpp
+    python day-06-code-reviewer-agent/code_reviewer.py path/to/script.py
+    python day-06-code-reviewer-agent/code_reviewer.py path/to/assignment.txt --mode grammar
 """
 
 import argparse
@@ -19,7 +19,7 @@ from google import genai
 # Load GEMINI_API_KEY safely from .env (never hardcode API keys!)
 load_dotenv()
 
-MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL_NAME = os.getenv("GEMINI_MODEL") or "gemini-2.5-flash"
 OUTPUT_FILE = Path("review.md")
 
 # Simple ANSI terminal colors for readable output
@@ -36,17 +36,26 @@ def read_source_file(file_path: Path) -> str:
         return f.read()
 
 
+def add_line_numbers(code: str) -> str:
+    """Prefix every line with its 1-based line number so Gemini cites exact lines accurately."""
+    lines = code.splitlines()
+    width = max(1, len(str(len(lines))))
+    return "\n".join(f"{idx:>{width}}: {line}" for idx, line in enumerate(lines, start=1))
+
+
 def build_code_review_prompt(code: str, filename: str) -> str:
     """Step 2: Strict Senior Software Engineer 4-point review prompt."""
+    numbered_code = add_line_numbers(code)
     return (
         "Act as a strict Senior Software Engineer reviewing a student's DSA / lab code. "
-        f"Analyze `{filename}` below and return clean Markdown with EXACTLY these 4 sections:\n\n"
-        "1. ## Hidden / Logical Bugs (point out exact lines if any)\n"
+        f"Analyze `{filename}` below (line numbers are prefixed as `N: `) and return clean Markdown "
+        "with EXACTLY these 4 sections:\n\n"
+        "1. ## Hidden / Logical Bugs (cite exact line numbers if any)\n"
         "2. ## Failing Edge Cases (e.g., empty input, integer overflow, negative values, bounds)\n"
         "3. ## Current Time & Space Complexity (Big-O notation)\n"
-        "4. ## Clean Optimized Fix (full corrected code, e.g., O(n^2) -> O(n) if possible)\n\n"
+        "4. ## Clean Optimized Fix (full corrected code WITHOUT line number prefixes, e.g., O(n^2) -> O(n) if possible)\n\n"
         "Keep every point concise, practical, and easy for a CS/IT student to apply immediately.\n\n"
-        f"Code (`{filename}`):\n```\n{code}\n```"
+        f"Code (`{filename}`):\n```\n{numbered_code}\n```"
     )
 
 
@@ -101,7 +110,12 @@ def main() -> None:
         sys.exit(1)
 
     print(f"{CYAN}Reading file: {target} ...{RESET}")
-    content = read_source_file(target)
+    try:
+        content = read_source_file(target)
+    except Exception as exc:
+        print(f"{RED}Error: Failed to read file ({exc}).{RESET}")
+        sys.exit(1)
+
     if not content.strip():
         print(f"{YELLOW}Warning: File is empty.{RESET}")
         sys.exit(1)
@@ -113,11 +127,18 @@ def main() -> None:
     )
 
     print(f"{CYAN}Running {args.mode} review with {MODEL_NAME} ...{RESET}")
-    client = genai.Client(api_key=api_key)
-    response = client.models.generate_content(
-        model=MODEL_NAME,
-        contents=prompt,
-    )
+    try:
+        client = genai.Client(api_key=api_key)
+        response = client.models.generate_content(
+            model=MODEL_NAME,
+            contents=prompt,
+        )
+    except Exception as exc:
+        print(
+            f"{RED}Error: Gemini API request failed ({exc}). "
+            f"Check your API key, quota (429), or internet connection.{RESET}"
+        )
+        sys.exit(1)
 
     report = response.text or ""
     print_colored_report(report)

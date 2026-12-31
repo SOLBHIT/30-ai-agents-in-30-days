@@ -3,7 +3,7 @@ Day 1/30 — AI PDF-to-Notes & Exam Questions Agent
 Series: 30 AI Agents in 30 Days (Rs. 0 budget, normal laptop)
 
 Usage:
-    python pdf_notes_agent.py path/to/college_notes.pdf
+    python day-01-pdf-notes-agent/pdf_notes_agent.py path/to/college_notes.pdf
 """
 
 import os
@@ -17,7 +17,7 @@ from pypdf import PdfReader
 # Load GEMINI_API_KEY safely from .env (never hardcode API keys!)
 load_dotenv()
 
-MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL_NAME = os.getenv("GEMINI_MODEL") or "gemini-2.5-flash"
 OUTPUT_FILE = Path("notes.md")
 
 
@@ -50,11 +50,11 @@ def build_exam_prompt(pdf_text: str) -> str:
 
 def main() -> None:
     if len(sys.argv) < 2:
-        print("Usage: python pdf_notes_agent.py <path/to/file.pdf>")
+        print("Usage: python day-01-pdf-notes-agent/pdf_notes_agent.py <path/to/file.pdf>")
         sys.exit(1)
 
     pdf_path = Path(sys.argv[1])
-    if not pdf_path.exists() or pdf_path.suffix.lower() != ".pdf":
+    if not pdf_path.exists() or not pdf_path.is_file() or pdf_path.suffix.lower() != ".pdf":
         print(f"Error: Please provide a valid PDF file. Got: {pdf_path}")
         sys.exit(1)
 
@@ -65,7 +65,11 @@ def main() -> None:
 
     # Block 1: Extract PDF text
     print(f"Reading PDF: {pdf_path} ...")
-    raw_text = extract_pdf_text(pdf_path)
+    try:
+        raw_text = extract_pdf_text(pdf_path)
+    except Exception as exc:
+        print(f"Error: Failed to read PDF ({exc}). Check if the file is corrupted or encrypted.")
+        sys.exit(1)
 
     if not raw_text.strip():
         print(
@@ -76,12 +80,16 @@ def main() -> None:
 
     # Block 2: Call Gemini API with strict prompt
     print(f"Generating exam notes with {MODEL_NAME} ...")
-    client = genai.Client(api_key=api_key)
-    prompt = build_exam_prompt(raw_text)
-    response = client.models.generate_content(
-        model=MODEL_NAME,
-        contents=prompt,
-    )
+    try:
+        client = genai.Client(api_key=api_key)
+        prompt = build_exam_prompt(raw_text)
+        response = client.models.generate_content(
+            model=MODEL_NAME,
+            contents=prompt,
+        )
+    except Exception as exc:
+        print(f"Error: Gemini API request failed ({exc}). Check your API key, quota (429), or internet connection.")
+        sys.exit(1)
 
     # Block 3: Save output to notes.md
     output_text = response.text or ""
