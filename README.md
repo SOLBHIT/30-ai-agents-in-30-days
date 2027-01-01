@@ -44,7 +44,8 @@ Every time a new YouTube Short goes live, that day's clean, commented code is pu
 | **Day 5** | Rattle: Hype vs. Reality (Student Verdict) | ✅ Live | [`day-05-rattle-hype-vs-reality/`](./day-05-rattle-hype-vs-reality) |
 | **Day 6** | Free AI Code & Assignment Proofreader Agent | ✅ Live | [`day-06-code-reviewer-agent/`](./day-06-code-reviewer-agent) |
 | **Day 7** | Week 1 Mega Recap (3 Agents + Rattle) | ✅ Live | [`day-07-week1-recap/`](./day-07-week1-recap) |
-| Day 8 | Auto Downloads & Folder Organizer Agent (Week 2) | ⏳ Next | — |
+| **Day 8** | Auto Downloads & Folder Organizer Agent (Week 2) | ✅ Live | [`day-08-folder-organizer/`](./day-08-folder-organizer) |
+| Day 9 | AI College Notice & Email Summarizer Agent | ⏳ Upcoming | — |
 
 ---
 
